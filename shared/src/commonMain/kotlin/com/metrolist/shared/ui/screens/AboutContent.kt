@@ -25,6 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +65,7 @@ import com.metrolist.shared.ui.components.PlayerMenuPrimaryActions
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.MetrolistIconsBrand
+import com.metrolist.shared.ui.utils.toPolygonShape
 import org.jetbrains.compose.resources.stringResource as sharedStringResource
 
 @Composable
@@ -228,6 +230,19 @@ object AboutContributors {
 
     val all: List<AboutContributor> = listOf(lead) + leads + collaborators
 }
+
+/** Material Expressive avatar shape used by contributor cards and the support prompt. */
+@Composable
+internal fun contributorShape(contributor: AboutContributor) =
+    when (contributor.avatarShape) {
+        AboutAvatarShape.COOKIE_4_SIDED -> MaterialShapes.Cookie4Sided
+        AboutAvatarShape.COOKIE_6_SIDED -> MaterialShapes.Cookie6Sided
+        AboutAvatarShape.COOKIE_9_SIDED -> MaterialShapes.Cookie9Sided
+        AboutAvatarShape.BURST -> MaterialShapes.Sunny
+        AboutAvatarShape.PUFFY_DIAMOND -> MaterialShapes.Puffy
+        AboutAvatarShape.SUNNY -> MaterialShapes.Bun
+        AboutAvatarShape.GEM -> MaterialShapes.Cookie7Sided
+    }.toPolygonShape()
 
 enum class AboutCommunityLinkKind {
     DISCORD,
