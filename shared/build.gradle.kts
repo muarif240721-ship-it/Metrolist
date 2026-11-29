@@ -1039,3 +1039,15 @@ tasks.register("verifyDesktopJarIntegrity") {
         }
     }
 }
+tasks.withType<org.gradle.api.tasks.testing.Test>()
+    .matching { name == "testAndroidHostTest" }
+    .configureEach {
+        systemProperty(
+            "robolectric.dependency.repo.url",
+            "https://maven.aliyun.com/repository"
+        )
+        systemProperty(
+            "robolectric.dependency.repo.id",
+            "public"
+        )
+    }
