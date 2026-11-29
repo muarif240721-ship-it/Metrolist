@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect AGP's universal APK output under the name installed updaters recognize."""
+"""Collect AGP's universal APK output using Muvibe distribution names."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
-APK_NAMES = {"debug": "metrolist-android-{version}-debug.apk", "release": "Metrolist.apk", "izzy": "Metrolist-izzy.apk"}
+APK_NAMES = {"debug": "muvibe-android-{version}-debug.apk", "release": "Muvibe.apk", "izzy": "Muvibe-izzy.apk"}
 
 
 def collect(apk_dir: Path, destination: Path, version: str, variant: str) -> None:

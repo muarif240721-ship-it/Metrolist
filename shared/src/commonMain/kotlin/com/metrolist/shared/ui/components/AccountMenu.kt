@@ -29,7 +29,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,8 +86,6 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.settings.SettingsNavigationRow
-import com.metrolist.shared.ui.utils.segmentedGroupShape
-import com.metrolist.shared.ui.utils.toPolygonShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -171,7 +168,7 @@ fun AccountMenu(
                 Modifier
                     .width(menuWidth)
                     .heightIn(max = maxMenuHeight),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(32.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             AccountMenuContent(
@@ -261,8 +258,7 @@ internal fun AccountMenuContent(
                 focusModifier = focusModifier,
             )
             val tokenInteraction = remember { MutableInteractionSource() }
-            val tokenPressed by tokenInteraction.collectIsPressedAsState()
-            val tokenShape = segmentedGroupShape(isFirst = false, isLast = true, pressed = tokenPressed)
+            val tokenShape = RoundedCornerShape(18.dp)
             Row(
                 modifier =
                     Modifier
@@ -444,7 +440,7 @@ private fun AccountMenuGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
 @Composable
@@ -462,8 +458,8 @@ private fun AccountMenuHero(
     focusModifier: @Composable (Shape) -> Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val heroShape = segmentedGroupShape(isFirst = true, isLast = false, pressed = false)
-    val avatarShape = MaterialShapes.Cookie9Sided.toPolygonShape()
+    val heroShape = RoundedCornerShape(24.dp)
+    val avatarShape = RoundedCornerShape(20.dp)
     val reveal = remember { Animatable(0f) }
     val spatial = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     LaunchedEffect(Unit) { reveal.animateTo(1f, spatial) }
@@ -490,7 +486,7 @@ private fun AccountMenuHero(
                 .fillMaxWidth()
                 .then(focusModifier(heroShape))
                 .clip(heroShape)
-                .background(colorScheme.surfaceContainer)
+                .background(colorScheme.primaryContainer)
                 .clickable(interactionSource = interactionSource, indication = ripple(), onClick = onClick)
                 .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = if (isSignedIn) 4.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -535,7 +531,7 @@ private fun AccountMenuHero(
                 title,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = colorScheme.onSurface,
+                color = colorScheme.onPrimaryContainer,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -543,7 +539,7 @@ private fun AccountMenuHero(
                 Text(
                     it,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = colorScheme.onSurfaceVariant,
+                    color = colorScheme.onPrimaryContainer.copy(alpha = 0.78f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

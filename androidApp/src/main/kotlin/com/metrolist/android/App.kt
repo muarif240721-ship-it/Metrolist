@@ -72,6 +72,7 @@ import com.metrolist.shared.equalizer.EqualizerProfiles
 import com.metrolist.shared.listentogether.network.isAllowedListenTogetherServerUrl
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
@@ -298,6 +299,7 @@ class App :
         hadLegacyInstallationAtStartup = legacyInstallMigration.hasLegacyInstallation()
         applyTvContinuePlaybackDefault()
         if (hadLegacyInstallationAtStartup) Settings.shared.migrateLegacyV13AccountSettings()
+        migrateMuvibeBrandPreferences()
         setPlaybackServicesEnabled(onboardingManager.isComplete)
         migrateTelemetryConsent()
         migrateCleartextIntegrations()
@@ -362,6 +364,20 @@ class App :
         LastFmSessionNotification.register(this)
 
         Timber.tag(TAG).d("App onCreate complete elapsed=%dms", SystemClock.elapsedRealtime() - appStart)
+    }
+
+    private fun migrateMuvibeBrandPreferences() {
+        val migrations = getSharedPreferences("muvibe_brand_migrations", MODE_PRIVATE)
+        if (migrations.getBoolean("purple_identity_v1", false)) return
+
+        // Move existing installs away from the source project's wallpaper/artwork palette.
+        Settings.shared.materialYouEnabled = false
+        Settings.shared.dynamicTheme = false
+        Settings.shared.selectedThemeColor = 0L
+        Settings.shared.themePaletteStyle = ThemePaletteStyle.EXPRESSIVE
+        Settings.shared.appIcon = "ORIGINAL"
+
+        migrations.edit { putBoolean("purple_identity_v1", true) }
     }
 
     private fun migrateLegacyEqualizerProfiles() {

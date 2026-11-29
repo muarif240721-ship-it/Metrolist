@@ -132,14 +132,8 @@ jobs:
           if [[ "$UPLOAD_SENTRY" == "true" ]]; then
             test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           fi
-          if [[ "$BUILD_VARIANT" != "debug" ]]; then
-            test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for release builds" >&2; exit 1; }
-            test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for release builds" >&2; exit 1; }
-          fi
-          if [[ "$BUILD_VARIANT" == "release" ]]; then
-            test -n "$LYPRIO_BASE_URL" || { echo "LYPRIO_BASE_URL is required for release builds" >&2; exit 1; }
-            test -n "$LYPRIO_HMAC_KEY" || { echo "LYPRIO_HMAC_KEY is required for release builds" >&2; exit 1; }
-          fi
+          # Last.fm and Lyprio are optional integrations in the Muvibe distribution.
+          # Empty credentials keep those integrations unconfigured without blocking an Android APK build.
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -245,7 +239,7 @@ jobs:
           python3 scripts/collect_android_apks.py \
             "androidApp/build/outputs/apk/$BUILD_VARIANT" dist "$APP_VERSION" "$BUILD_VARIANT"
           if [[ "$BUILD_VARIANT" == release ]]; then
-            cp androidApp/build/outputs/mapping/release/mapping.txt dist/Metrolist-KMP-mapping.txt
+            cp androidApp/build/outputs/mapping/release/mapping.txt dist/Muvibe-KMP-mapping.txt
           fi
 
       - name: Verify APK signature

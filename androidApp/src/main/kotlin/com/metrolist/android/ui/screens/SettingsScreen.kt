@@ -175,21 +175,8 @@ fun SettingsScreen(
         remember(contentLanguageChoices, deviceLanguageLabel) {
             listOf(SettingsChoice("device", deviceLanguageLabel)) + contentLanguageChoices.drop(1)
         }
-    val appIconChoices =
-        AppIcon.entries.map { icon ->
-            SettingsChoice(
-                id = icon.name,
-                label = stringResource(icon.labelRes),
-                preview = {
-                    Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp))) {
-                        icon.previewBackgroundRes?.let { background ->
-                            Image(painterResource(background), contentDescription = null, modifier = Modifier.matchParentSize())
-                        }
-                        Image(painterResource(icon.previewRes), contentDescription = null, modifier = Modifier.matchParentSize())
-                    }
-                },
-            )
-        }
+    // Muvibe uses one fixed brand icon; source-project icon variants are not exposed.
+    val appIconChoices: List<SettingsChoice> = emptyList()
     val customFontFile = SharedPreferences.shared.androidCustomFontFile
     val hasCustomFont = AppFontManager.hasImportedFont(context, customFontFile)
     var downloadingFontId by remember { mutableStateOf<String?>(null) }

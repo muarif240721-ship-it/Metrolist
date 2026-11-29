@@ -1,3 +1,19 @@
+---v1.0.0
+# Muvibe 1.0.0 — first Muvibe Android release
+Muvibe 1.0.0 introduces the Muvibe identity on top of the Metrolist open-source Android codebase.
+
+## Highlights
+- Introduced the Muvibe name, launcher identity and purple brand color.
+- Updated the Android application ID to `com.muvibe.app`.
+- Expanded the Indonesian translation for the shared interface.
+- Kept the inherited music playback, library and offline-download implementation.
+- Preserved the upstream GPL-3.0 license and source notices.
+
+## Distribution notes
+- Release APK: `Muvibe.apk`.
+- The app is a modified distribution of Metrolist; see `MUVIBE-NOTICE.md` for licensing and source-distribution obligations.
+- Full Android build and device regression testing are still required before public release.
+
 ---v14.0.1
 # Fixes after 14.0.0
 Metrolist 14.0.1 fixes upgrades from 13.x, playback and desktop stability, and brings back several 13.x features.

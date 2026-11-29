@@ -191,7 +191,6 @@ java {
     }
 }
 
-val sentryAuthToken = providers.environmentVariable("SENTRY_AUTH_TOKEN").filter(String::isNotBlank)
 val appVersion = providers.gradleProperty("appVersion").get()
 val bundledLanguageParser =
     DocumentBuilderFactory
@@ -225,26 +224,18 @@ val bundledLanguageTags =
         .also { require(it.isNotEmpty()) { "No bundled language resources were found" } }
 
 sentry {
-    includeProguardMapping.set(true)
-    includeSourceContext.set(sentryAuthToken.isPresent)
-    autoUploadSourceContext.set(sentryAuthToken.isPresent)
-    autoUploadProguardMapping.set(sentryAuthToken.isPresent)
-    uploadNativeSymbols.set(sentryAuthToken.isPresent)
-    autoUploadNativeSymbols.set(sentryAuthToken.isPresent)
-    additionalSourceDirsForSourceContext.set(
-        setOf(
-            rootProject.file("shared/src/commonMain/kotlin").absolutePath,
-            rootProject.file("shared/src/androidMain/kotlin").absolutePath,
-        ),
-    )
+    // Muvibe must not upload symbols or source context to the upstream Metrolist Sentry project.
+    includeProguardMapping.set(false)
+    includeSourceContext.set(false)
+    autoUploadSourceContext.set(false)
+    autoUploadProguardMapping.set(false)
+    uploadNativeSymbols.set(false)
+    autoUploadNativeSymbols.set(false)
     autoInstallation {
         enabled.set(false)
     }
     ignoredBuildTypes.set(setOf("debug", "benchmark", "izzy"))
     tracingInstrumentation.enabled.set(false)
-    org.set("metrolistgroup")
-    projectName.set("metrolist-kmp")
-    authToken.set(sentryAuthToken)
 }
 
 android {

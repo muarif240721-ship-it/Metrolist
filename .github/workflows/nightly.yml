@@ -226,7 +226,7 @@ jobs:
           done
           # Fixed names, so latest-nightly download links never change; the release notes carry the version.
           mkdir nightly-assets
-          cp "${apks[0]}" nightly-assets/Metrolist.apk
+          cp "${apks[0]}" nightly-assets/Muvibe.apk
           cp "${appimages[0]}" nightly-assets/Metrolist-Desktop-linux-x64.AppImage
           cp "${zips[0]}" nightly-assets/Metrolist-Desktop-windows.zip
 

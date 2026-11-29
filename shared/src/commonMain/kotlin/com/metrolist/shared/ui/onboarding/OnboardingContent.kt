@@ -5,9 +5,7 @@ package com.metrolist.shared.ui.onboarding
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.repeatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -38,11 +36,9 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -55,12 +51,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -72,7 +66,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.graphics.shapes.Morph
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
@@ -328,7 +321,7 @@ private fun OnboardingPageLayout(
 @Composable
 private fun PrivacyLink() {
     val uriHandler = LocalUriHandler.current
-    val privacyUrl = "https://metrolist.cc/privacy"
+    val privacyUrl = "https://muvibe.my.id/privacy.html"
     var openFailed by remember { mutableStateOf(false) }
     Column {
         TextButton(
@@ -395,7 +388,6 @@ private fun OnboardingBottomActions(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun WelcomeBackdrop(
     paused: Boolean,
@@ -404,38 +396,85 @@ private fun WelcomeBackdrop(
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val motionEnabled = !paused && lifecycleState == Lifecycle.State.RESUMED
     val motion = remember { Animatable(0f) }
-    val morph = remember { Morph(MaterialShapes.Cookie7Sided, MaterialShapes.Cookie9Sided) }
-    val path = remember { Path() }
     val outline = MaterialTheme.colorScheme.outlineVariant
     val accent = MaterialTheme.colorScheme.primary
-    val surface = MaterialTheme.colorScheme.surface
-    LaunchedEffect(motionEnabled, paused) {
+    val accentSecondary = MaterialTheme.colorScheme.tertiary
+
+    LaunchedEffect(motionEnabled) {
         if (motionEnabled) {
-            motion.animateTo(0f, tween((9000 * motion.value).toInt(), easing = FastOutSlowInEasing))
-            motion.animateTo(1f, repeatable(2, tween(9000, easing = FastOutSlowInEasing), RepeatMode.Reverse))
+            motion.snapTo(0f)
+            motion.animateTo(1f, tween(7600, easing = FastOutSlowInEasing))
             onFinished()
+        } else {
+            motion.stop()
         }
     }
+
     Canvas(Modifier.fillMaxSize()) {
         val progress = motion.value
-        val diameter = minOf(size.width * 1.15f, size.height * 0.9f)
-        rotate(-24f + progress * 8f, pivot = Offset(size.width * 0.2f, size.height * 0.85f)) {
-            drawOval(
-                outline,
-                topLeft = Offset(-size.width * 0.7f, size.height * (0.43f + progress * 0.04f)),
-                size = Size(size.width * 2.3f, size.height * 1.3f),
-                style = Stroke(1.5.dp.toPx()),
+        val center = Offset(size.width * 0.82f, size.height * 0.12f)
+        val radius = size.minDimension * 0.52f
+
+        drawCircle(
+            color = accent.copy(alpha = 0.055f),
+            center = center,
+            radius = radius * (1.12f + progress * 0.08f),
+        )
+        drawCircle(
+            color = accentSecondary.copy(alpha = 0.07f),
+            center = Offset(size.width * 0.72f, size.height * 0.16f),
+            radius = radius * 0.66f,
+        )
+        repeat(3) { index ->
+            drawCircle(
+                color = outline.copy(alpha = 0.62f),
+                center = center,
+                radius = radius * (0.72f + index * 0.22f + progress * 0.035f),
+                style = Stroke(width = 1.4.dp.toPx()),
             )
         }
-        morph.toPath(progress, path)
-        withTransform({
-            translate(size.width * 0.8f - diameter / 2, -diameter * (0.48f - progress * 0.12f))
-            scale(diameter, diameter, pivot = Offset.Zero)
-            rotate(progress * 45f, pivot = Offset(0.5f, 0.5f))
-        }) {
-            drawPath(path, surface)
-            drawPath(path, accent.copy(alpha = 0.06f))
-            drawPath(path, outline, style = Stroke(1.5.dp.toPx() / diameter))
+
+        val waveY = size.height * 0.70f
+        val wave = Path().apply {
+            moveTo(-size.width * 0.10f, waveY)
+            cubicTo(
+                size.width * 0.12f,
+                waveY - size.height * 0.13f,
+                size.width * 0.28f,
+                waveY + size.height * 0.15f,
+                size.width * 0.48f,
+                waveY,
+            )
+            cubicTo(
+                size.width * 0.68f,
+                waveY - size.height * 0.16f,
+                size.width * 0.86f,
+                waveY + size.height * 0.08f,
+                size.width * 1.10f,
+                waveY - size.height * 0.04f,
+            )
+        }
+        drawPath(
+            path = wave,
+            color = outline.copy(alpha = 0.82f),
+            style = Stroke(width = 1.5.dp.toPx()),
+        )
+
+        val bars = listOf(18f, 30f, 44f, 24f, 38f, 20f, 32f)
+        val startX = size.width * 0.08f
+        val baseline = size.height * 0.61f
+        val gap = 10.dp.toPx()
+        bars.forEachIndexed { index, heightDp ->
+            val pulse = 0.82f + (0.18f * progress)
+            val height = heightDp.dp.toPx() * pulse
+            val x = startX + index * gap
+            drawLine(
+                color = accent.copy(alpha = 0.20f),
+                start = Offset(x, baseline - height / 2f),
+                end = Offset(x, baseline + height / 2f),
+                strokeWidth = 3.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
         }
     }
 }
