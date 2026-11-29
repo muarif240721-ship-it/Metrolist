@@ -4,18 +4,18 @@
 
 Muvibe is an Android music player distribution based on the open-source [Metrolist](https://github.com/MetrolistGroup/Metrolist) project. This repository contains the Muvibe branding and Android-specific modifications while preserving the upstream source notices and GPL-3.0 license.
 
-## Muvibe 1.0.0
+## Muvibe 1.0.1 — V5 Glass UI
 
 | Item | Value |
 | --- | --- |
 | Android application ID | `com.muvibe.app` |
-| Version name | `1.0.0` |
-| Android version code | `155` |
+| Version name | `1.0.1` |
+| Android version code | `156` |
 | Minimum Android version | Android 7 (API 24) |
 | Primary language | Bahasa Indonesia |
 | Brand color | `#8055E8` |
 
-**Release status:** source preparation is in progress. The APK has not yet completed a full Android build and device regression test, so no production APK is published yet. When the release is ready, the asset will be named `Muvibe.apk` on the [GitHub Releases page](https://github.com/muarif240721-ship-it/Metrolist/releases).
+**Release status:** the 1.0.0 debug build was installed and user-tested. Version 1.0.1 adds the V5 glass-style interface and still requires a fresh Android build and regression test before a signed production release. When the release is ready, the asset will be named `Muvibe.apk` on the [GitHub Releases page](https://github.com/muarif240721-ship-it/Metrolist/releases).
 
 ## Features inherited from the upstream codebase
 
@@ -24,9 +24,9 @@ Muvibe is an Android music player distribution based on the open-source [Metroli
 - Music library, playlists, search, favorites and listening history.
 - Lyrics and music metadata features.
 - Song downloads and offline playback.
-- Material 3 Expressive interface with Muvibe's purple visual identity.
+- Material 3 Expressive interface with Muvibe's purple visual identity and V5 glass-style surfaces.
 
-These capabilities are inherited from the upstream source. They must be verified on supported Android devices before the Muvibe 1.0.0 release is considered production-ready.
+These capabilities are inherited from the upstream source. They must be verified on supported Android devices before the Muvibe 1.0.1 release is considered production-ready.
 
 ## Build Android
 

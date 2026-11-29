@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,6 +60,7 @@ import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.isNavigationBar
 import com.metrolist.shared.ui.navigation.visibleSidebarScreens
+import com.metrolist.shared.ui.theme.muvibeBackdropBrush
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -202,7 +205,14 @@ fun MetrolistNavigationScaffold(
                 if (shouldScrollToTop) onScrollToTop(screen)
             }
         },
-        modifier = modifier.background(containerColor),
+        modifier =
+            modifier.then(
+                if (containerColor == Color.Black) {
+                    Modifier.background(Color.Black)
+                } else {
+                    Modifier.background(muvibeBackdropBrush(MaterialTheme.colorScheme.background.luminance() < 0.5f))
+                },
+            ),
         navigationVisible = navigationVisible,
         floatingNavigation = useFloatingNavigation,
         onFloatingNavigationOccupiedHeightChanged = onFloatingNavigationOccupiedHeightChanged,
@@ -213,7 +223,7 @@ fun MetrolistNavigationScaffold(
                 navigationBarContainerColor = Color.Transparent,
                 navigationRailContainerColor = Color.Transparent,
             ),
-        containerColor = Color.Transparent,
+        containerColor = if (containerColor == Color.Black) Color.Black else containerColor.copy(alpha = 0.82f),
         isSidebarExpanded = false,
         isSidebarExpandable = false,
         navigationItemVerticalArrangement = Arrangement.Center,

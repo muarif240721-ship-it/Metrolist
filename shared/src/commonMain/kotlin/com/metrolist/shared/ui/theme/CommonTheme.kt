@@ -95,7 +95,7 @@ fun MetrolistTheme(
             if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {
-                baseColorScheme
+                baseColorScheme.withMuvibeGlassSurfaces(darkTheme)
             }
         }
 

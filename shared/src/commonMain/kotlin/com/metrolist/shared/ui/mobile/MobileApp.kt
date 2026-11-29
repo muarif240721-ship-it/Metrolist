@@ -267,6 +267,7 @@ import com.metrolist.shared.ui.settings.applyIosAppLanguage
 import com.metrolist.shared.ui.settings.rememberIosAppIconActions
 import com.metrolist.shared.ui.settings.rememberIosFontActions
 import com.metrolist.shared.ui.settings.rememberIosLogExportAction
+import com.metrolist.shared.ui.theme.muvibeBackdropBrush
 import com.metrolist.shared.ui.theme.MdSpacing
 import com.metrolist.shared.ui.theme.MetrolistTheme
 import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
@@ -829,6 +830,7 @@ fun MobileApp(
                     )
             AdaptiveNavigationScaffold(
                 layout = adaptiveLayout,
+                modifier = Modifier.background(muvibeBackdropBrush(darkTheme)),
                 items = navigationItems,
                 selectedKey = selectedTab,
                 onSelect = ::selectTab,
@@ -838,7 +840,7 @@ fun MobileApp(
                 onFloatingNavigationHeightChanged = { floatingNavBarHeight = it },
                 navigationSuiteType = adaptiveLayout.navigationSuiteType,
                 navigationItemVerticalArrangement = Arrangement.Center,
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
             ) {
                 Scaffold(
                     snackbarHost = {
@@ -849,7 +851,7 @@ fun MobileApp(
                     },
                     // The floating bar already reserves the bottom system inset.
                     modifier = Modifier.consumeWindowInsets(PaddingValues(bottom = floatingContentInset)),
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
                     topBar = {
                         if (isTopLevelRoute) {
                             TopAppBar(
@@ -881,6 +883,10 @@ fun MobileApp(
                                         Text(stringResource(Res.string.offline_mode))
                                     }
                                 },
+                                colors = TopAppBarDefaults.topAppBarColors(
+                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                                    scrolledContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
+                                ),
                                 actions = {
                                     if (Settings.shared.devtoolsUnlocked) {
                                         IconButton(

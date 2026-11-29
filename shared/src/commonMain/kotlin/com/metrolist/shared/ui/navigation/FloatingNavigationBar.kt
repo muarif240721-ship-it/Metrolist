@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +41,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -121,9 +124,20 @@ private fun <T> FloatingNavigationBar(
         Surface(
             modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.82f),
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = FloatingBarShadow,
+            shadowElevation = 10.dp,
+            border =
+                BorderStroke(
+                    1.dp,
+                    Brush.linearGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.34f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.34f),
+                            Color.White.copy(alpha = 0.08f),
+                        ),
+                    ),
+                ),
         ) {
             Row(
                 modifier = Modifier.wrapContentWidth().padding(horizontal = 8.dp),
@@ -155,9 +169,16 @@ private fun <T> FloatingNavigationBar(
                 onClick = { onSelect(separateItem.key) },
                 modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
                 shape = CircleShape,
-                color = container,
+                color = container.copy(alpha = 0.86f),
                 contentColor = content,
-                shadowElevation = FloatingBarShadow,
+                shadowElevation = 10.dp,
+                border =
+                    BorderStroke(
+                        1.dp,
+                        Brush.linearGradient(
+                            listOf(Color.White.copy(alpha = 0.34f), MaterialTheme.colorScheme.primary.copy(alpha = 0.30f)),
+                        ),
+                    ),
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     Icon(

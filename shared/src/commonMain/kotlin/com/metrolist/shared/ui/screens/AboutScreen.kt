@@ -10,6 +10,7 @@ package com.metrolist.shared.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,8 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.BorderStroke
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,10 +48,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,10 +59,14 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
+import com.metrolist.shared.generated.resources.muvibe_murk_dev
+import com.metrolist.shared.generated.resources.muvibe_qris
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.muvibeGlassBorder
 import com.metrolist.shared.utils.getAppArchitecture
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -84,6 +88,9 @@ fun AboutScreen(
     val uriHandler = LocalUriHandler.current
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val murkDevLogo = painterResource(Res.drawable.muvibe_murk_dev)
+    val qrisImage = painterResource(Res.drawable.muvibe_qris)
+    val glassBorder = muvibeGlassBorder(colorScheme.primary)
     var logoTapCount by rememberSaveable { mutableIntStateOf(0) }
     var devtoolsUnlocked by remember { mutableStateOf(Settings.shared.devtoolsUnlocked) }
 
@@ -110,19 +117,23 @@ fun AboutScreen(
 
     Scaffold(
         modifier = modifier,
-        containerColor = colorScheme.surface,
+        containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             if (onNavigateBack != null) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.78f))
+                            .border(glassBorder, RoundedCornerShape(22.dp))
+                            .padding(end = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            MetrolistIcons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Kembali",
-                        )
+                        Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                     }
                     Text(
                         text = "Tentang Muvibe",
@@ -136,41 +147,52 @@ fun AboutScreen(
         snackbarHost = { SnackbarHost(snackbarHostState, modifier = Modifier.padding(bottom = bottomInset)) },
     ) { paddingValues ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
-                .padding(contentPadding)
-                .padding(bottom = bottomInset),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .verticalScroll(rememberScrollState())
+                    .padding(contentPadding)
+                    .padding(bottom = bottomInset),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            Card(
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(30.dp),
-                colors = CardDefaults.cardColors(containerColor = colorScheme.primaryContainer),
+                color = colorScheme.surfaceContainerLow.copy(alpha = 0.66f),
+                contentColor = colorScheme.onSurface,
+                border = glassBorder,
+                shadowElevation = 12.dp,
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.linearGradient(
-                                listOf(colorScheme.primaryContainer, colorScheme.tertiaryContainer),
-                            ),
-                        )
-                        .padding(horizontal = 24.dp, vertical = 30.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(
+                                        colorScheme.primary.copy(alpha = 0.24f),
+                                        colorScheme.tertiary.copy(alpha = 0.12f),
+                                        colorScheme.surface.copy(alpha = 0.20f),
+                                    ),
+                                ),
+                            )
+                            .padding(horizontal = 24.dp, vertical = 30.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Surface(
-                        modifier = Modifier.size(104.dp).clickable(onClick = ::handleLogoTap),
-                        shape = RoundedCornerShape(28.dp),
-                        color = colorScheme.surface.copy(alpha = 0.72f),
+                        modifier = Modifier.size(108.dp).clickable(onClick = ::handleLogoTap),
+                        shape = RoundedCornerShape(30.dp),
+                        color = Color(0xFF100B1D).copy(alpha = 0.72f),
+                        border = glassBorder,
+                        shadowElevation = 10.dp,
                     ) {
                         Image(
                             painter = logo,
                             contentDescription = "Logo Muvibe",
-                            colorFilter = ColorFilter.tint(colorScheme.primary, BlendMode.SrcIn),
-                            modifier = Modifier.padding(18.dp),
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.padding(12.dp),
                         )
                     }
                     Spacer(Modifier.height(16.dp))
@@ -178,20 +200,21 @@ fun AboutScreen(
                         text = appName.ifBlank { stringResource(Res.string.app_name) },
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
-                        color = colorScheme.onPrimaryContainer,
+                        color = colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = "All Your Music. One Vibe.",
                         style = MaterialTheme.typography.bodyLarge,
-                        color = colorScheme.onPrimaryContainer.copy(alpha = 0.82f),
+                        color = colorScheme.onSurface.copy(alpha = 0.78f),
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(16.dp))
                     Surface(
                         shape = CircleShape,
-                        color = colorScheme.surface.copy(alpha = 0.62f),
+                        color = colorScheme.surfaceContainerHigh.copy(alpha = 0.78f),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
                     ) {
                         Text(
                             text = if (isDebug) "Versi $version • Debug" else "Versi $version",
@@ -203,30 +226,28 @@ fun AboutScreen(
                 }
             }
 
-            Card(
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(26.dp),
-                colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainerLow),
+                color = colorScheme.surfaceContainerLow.copy(alpha = 0.72f),
+                border = glassBorder,
+                shadowElevation = 8.dp,
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(20.dp),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Surface(
-                        modifier = Modifier.size(58.dp),
-                        shape = RoundedCornerShape(18.dp),
-                        color = colorScheme.primary,
-                    ) {
-                        BoxCentered {
-                            Text(
-                                text = "M",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = colorScheme.onPrimary,
-                            )
-                        }
-                    }
+                    Image(
+                        painter = murkDevLogo,
+                        contentDescription = "Logo MURK.DEV",
+                        contentScale = ContentScale.Crop,
+                        modifier =
+                            Modifier
+                                .size(92.dp)
+                                .clip(RoundedCornerShape(20.dp))
+                                .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)), RoundedCornerShape(20.dp)),
+                    )
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             text = "DIKEMBANGKAN OLEH",
@@ -246,6 +267,54 @@ fun AboutScreen(
                             color = colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(28.dp),
+                color = colorScheme.surfaceContainerLow.copy(alpha = 0.72f),
+                border = glassBorder,
+                shadowElevation = 8.dp,
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 22.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = "Dukung pengembangan Muvibe",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        text = "Pindai kode QRIS untuk memberikan dukungan kepada MURK.DEV.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                    Surface(
+                        modifier = Modifier.padding(top = 8.dp).size(244.dp),
+                        shape = RoundedCornerShape(22.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f)),
+                        shadowElevation = 6.dp,
+                    ) {
+                        Image(
+                            painter = qrisImage,
+                            contentDescription = "Kode QRIS MURK.DEV",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize().padding(10.dp),
+                        )
+                    }
+                    Text(
+                        text = "MURK.DEV • QRIS",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colorScheme.primary,
+                    )
                 }
             }
 
@@ -289,7 +358,9 @@ private fun SocialLinkCard(
     Surface(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
-        color = colorScheme.surfaceContainerLow,
+        color = colorScheme.surfaceContainerLow.copy(alpha = 0.70f),
+        border = muvibeGlassBorder(colorScheme.primary),
+        shadowElevation = 4.dp,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
@@ -299,7 +370,8 @@ private fun SocialLinkCard(
             Surface(
                 modifier = Modifier.size(46.dp),
                 shape = RoundedCornerShape(15.dp),
-                color = colorScheme.primaryContainer,
+                color = colorScheme.primaryContainer.copy(alpha = 0.82f),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
             ) {
                 BoxCentered {
                     Icon(icon, contentDescription = null, tint = colorScheme.onPrimaryContainer)

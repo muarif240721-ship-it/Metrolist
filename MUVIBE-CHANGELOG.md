@@ -1,9 +1,9 @@
-# Muvibe 1.0.0 — Android source preparation
+# Muvibe 1.0.1 — Android source preparation and V5 Glass UI
 
 ## Product identity
 - Product name: Muvibe.
 - Android application ID: `com.muvibe.app`.
-- Version name: `1.0.0`; Android version code: `155`.
+- Version name: `1.0.1`; Android version code: `156`.
 - Default brand color: `#8055E8`.
 - Product branding and Muvibe-specific UI: MURK.DEV.
 
@@ -28,9 +28,22 @@
 - The inherited source remains licensed under GPL-3.0. Original source-file copyright and license headers are preserved.
 - See `MUVIBE-NOTICE.md` for distribution obligations.
 
+
+## Muvibe V5 — Glassy Modern UI
+- Added a deep violet backdrop and translucent lavender-tinted surface palette for the Android/mobile interface.
+- Restyled floating and compact navigation bars with glass-like fills, thin highlight borders, and softer elevation.
+- Restyled both mini-player variants with translucent surfaces and subtle gradient borders.
+- Updated the About screen with the MURK.DEV brand image, QRIS support card, and glass-style panels.
+- Refined the Muvibe monogram with a lavender gradient and bevel highlight; retained the existing M mark silhouette.
+- Added a quiet-zone margin to the QRIS image and verified that the embedded QR code still decodes to the supplied MURK.DEV merchant payload.
+- Preserved existing playback, navigation, library, download, and settings logic; these visual changes do not intentionally change feature behavior.
+
 ## Verification status
 - Indonesian XML parses successfully.
 - All 340 added strings and the plural resource are present; 88 remaining untranslated entries are brand names, service identifiers, file/URL examples, format tokens, or placeholder-only strings.
 - Placeholder validation passed.
 - APK collection unit tests are run as part of the source checks.
-- A full Android APK build and device regression test remain pending because this environment has no Android SDK and cannot download the Gradle distribution.
+- Muvibe 1.0.0 debug APK was successfully built through GitHub Actions and installed on the user's Android device; the user reported that the installed app worked.
+- Muvibe V5 / version 1.0.1 source changes have not yet been built or device-tested. Run the Android debug workflow and repeat the feature regression checks before distribution.
+- This workspace has no Android SDK and cannot fetch the required Gradle distribution, so the V5 APK build must be verified in GitHub Actions.
+- The supplied QRIS image decodes and identifies the MURK.DEV merchant. Its payload uses QRIS dynamic initiation; confirm it is still active and suitable for repeated public display before publishing the release.

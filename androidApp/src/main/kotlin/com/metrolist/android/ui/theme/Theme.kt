@@ -47,6 +47,7 @@ import com.metrolist.shared.ui.theme.ThemeColorExtractor
 import com.metrolist.shared.ui.theme.animateColorScheme
 import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.pureBlack
+import com.metrolist.shared.ui.theme.withMuvibeGlassSurfaces
 import com.metrolist.shared.ui.theme.themeColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -121,13 +122,13 @@ fun MetrolistTheme(
             if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {
-                baseColorScheme
+                baseColorScheme.withMuvibeGlassSurfaces(darkTheme)
             }
         }
 
     val motionScheme = remember { MotionScheme.expressive() }
     val animatedColorScheme = animateColorScheme(colorScheme, motionScheme)
-    val background = colorScheme.surface.toArgb()
+    val background = colorScheme.background.toArgb()
     DisposableEffect(context, background) {
         context.findActivity()?.window?.setBackgroundDrawable(ColorDrawable(background))
         onDispose { }

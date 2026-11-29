@@ -180,7 +180,8 @@ fun MiniPlayer(
     val effectiveSeedColor = artworkSeedColor ?: baseSeedColor
     val gradientColors = remember(effectiveSeedColor) { getGradientColors(effectiveSeedColor) }
 
-    val backgroundColor = if (useSolidBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    val backgroundColor =
+        if (useSolidBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.82f)
     val contentColor = if (useSolidBlack || useBlur || useGradient) Color.White else MaterialTheme.colorScheme.onSurface
     val secondaryContentColor = if (useBlur) contentColor else contentColor.copy(alpha = 0.7f)
     val buttonBorderColor = contentColor.copy(alpha = 0.25f)
@@ -250,7 +251,14 @@ fun MiniPlayer(
         border =
             BorderStroke(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                brush =
+                    Brush.linearGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.32f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.36f),
+                            Color.White.copy(alpha = 0.08f),
+                        ),
+                    ),
             ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
