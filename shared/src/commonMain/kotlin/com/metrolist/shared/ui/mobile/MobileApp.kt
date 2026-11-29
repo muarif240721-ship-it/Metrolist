@@ -883,10 +883,6 @@ fun MobileApp(
                                         Text(stringResource(Res.string.offline_mode))
                                     }
                                 },
-                                colors = TopAppBarDefaults.topAppBarColors(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-                                    scrolledContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
-                                ),
                                 actions = {
                                     if (Settings.shared.devtoolsUnlocked) {
                                         IconButton(
@@ -965,7 +961,13 @@ fun MobileApp(
                                             if (pureBlack) {
                                                 Color.Black
                                             } else {
-                                                MaterialTheme.colorScheme.surfaceContainer
+                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
+                                            },
+                                        scrolledContainerColor =
+                                            if (pureBlack) {
+                                                Color.Black
+                                            } else {
+                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.90f)
                                             },
                                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
