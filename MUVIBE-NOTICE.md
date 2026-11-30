@@ -4,10 +4,10 @@ Muvibe is a modified distribution of the Metrolist source project.
 
 ## Branding and application identity
 - Product name: Muvibe
-- Current development version: 1.0.1 (Android version code 156)
+- Current development version: 1.0.2 (Android version code 157)
 - Android application ID: `com.muvibe.app`
 - Product branding and Muvibe-specific UI changes: MURK.DEV
-- Muvibe V5 visual refresh: glass-style interface, refined Muvibe monogram, MURK.DEV brand image, and supplied QRIS display.
+- Muvibe V5 visual refresh: glass-style interface, Haze 2 live blur on navigation chrome, refined Muvibe monogram, MURK.DEV brand image, and supplied QRIS display.
 - Tagline: “All Your Music. One Vibe.”
 
 ## Upstream license and notices

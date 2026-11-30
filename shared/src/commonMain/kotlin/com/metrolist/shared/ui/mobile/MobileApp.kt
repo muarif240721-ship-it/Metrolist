@@ -214,6 +214,8 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.lyrics.LyricsTranslationSnackbar
 import com.metrolist.shared.ui.components.rememberBottomSheetState
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayerHeight
+import com.metrolist.shared.ui.glass.LocalMuvibeHazeState
+import com.metrolist.shared.ui.glass.muvibeGlassBlur
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.listentogether.ListenTogetherGlobalEvents
 import com.metrolist.shared.ui.menu.ContentUndoHintsSnackbar
@@ -297,6 +299,8 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.getPluralString
@@ -815,7 +819,9 @@ fun MobileApp(
         darkTheme = darkTheme,
         pureBlack = pureBlack,
     ) {
+        val hazeState = rememberHazeState()
         NavigationContentProvider(
+            LocalMuvibeHazeState provides hazeState,
             LocalNavigationContainerState provides containers,
             LocalPlaybackController provides playbackController,
             LocalContentObscured provides
@@ -855,6 +861,7 @@ fun MobileApp(
                     topBar = {
                         if (isTopLevelRoute) {
                             TopAppBar(
+                                modifier = Modifier.muvibeGlassBlur(),
                                 title = {
                                     Text(
                                         text =
@@ -961,13 +968,13 @@ fun MobileApp(
                                             if (pureBlack) {
                                                 Color.Black
                                             } else {
-                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
+                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.50f)
                                             },
                                         scrolledContainerColor =
                                             if (pureBlack) {
                                                 Color.Black
                                             } else {
-                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.90f)
+                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.68f)
                                             },
                                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1840,6 +1847,7 @@ fun MobileApp(
                     SwipeBackLayout(
                         enabled = routeStack.isNotEmpty(),
                         onBack = ::back,
+                        modifier = Modifier.hazeSource(hazeState),
                         previousContent = { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) },
                     ) {
                         val navigationMotion = rememberNavigationMotion()
@@ -2121,10 +2129,11 @@ fun MobileApp(
                                 val subscribedMessage = stringResource(Res.string.subscribed_to_artist, artist?.displayName.orEmpty())
                                 val subscriptionError = stringResource(Res.string.error_occurred)
                                 Box(
-                                    Modifier.absolutePadding(
-                                        left = collapsedLeft,
-                                        right = collapsedRight,
-                                    ),
+                                    Modifier
+                                        .absolutePadding(
+                                            left = collapsedLeft,
+                                            right = collapsedRight,
+                                        ),
                                 ) {
                                     MiniPlayer(
                                         isActive = miniPlayerActive,
