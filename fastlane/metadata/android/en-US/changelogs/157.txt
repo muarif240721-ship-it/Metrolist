@@ -1,0 +1,5 @@
+Muvibe Glassy V5
+- Refreshes the app with a modern glass-style interface.
+- Updates navigation and visual styling.
+- Keeps Home, Search, Library, Player, playlists, and downloads.
+- Preserves the existing music playback experience.

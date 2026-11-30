@@ -1,4 +1,21 @@
-# Muvibe 1.0.1 — Android source preparation and V5 Glass UI
+# Muvibe 1.0.2 — Glassy V5 live blur integration
+
+## Glassy V5 integration
+- Added the four Glassy V5 source modules under `shared/src/commonMain/kotlin/com/metrolist/shared/ui/glass/`.
+- Ported the Glassy V5 core from Haze 1 APIs to Haze 2.1.0 typed Blur APIs.
+- Added Haze 2.1.0 and the Compose Material extended icon dependency.
+- Connected live Haze blur to the existing mobile top app bar and floating navigation.
+- Kept the existing production Home, Search, Library, queue, lyrics, downloads, settings, and playback routes; demo screens remain reusable components and are not substituted for live data-backed routes.
+- Kept the Glassy V5 performance profile at Balanced by default in the shared module to avoid Android-only platform APIs in common code.
+
+## Verification status
+- Source-level integration and archive structure checked.
+- A local APK build was not run: this workspace has JDK 21 and no Android SDK, while the project requires JDK 25 and an installed Android SDK.
+- Run the Android debug build in GitHub Actions and regression-test streaming, background playback, search, library, downloads, lyrics, queue, equalizer, and navigation on the target device before treating 1.0.2 as release-ready.
+
+---
+
+## Muvibe 1.0.1 — Android source preparation and V5 Glass UI
 
 ## Product identity
 - Product name: Muvibe.

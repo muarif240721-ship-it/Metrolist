@@ -4,18 +4,18 @@
 
 Muvibe is an Android music player distribution based on the open-source [Metrolist](https://github.com/MetrolistGroup/Metrolist) project. This repository contains the Muvibe branding and Android-specific modifications while preserving the upstream source notices and GPL-3.0 license.
 
-## Muvibe 1.0.1 — V5 Glass UI
+## Muvibe 1.0.2 — Glassy V5 Live Blur
 
 | Item | Value |
 | --- | --- |
 | Android application ID | `com.muvibe.app` |
-| Version name | `1.0.1` |
-| Android version code | `156` |
+| Version name | `1.0.2` |
+| Android version code | `157` |
 | Minimum Android version | Android 7 (API 24) |
 | Primary language | Bahasa Indonesia |
 | Brand color | `#8055E8` |
 
-**Release status:** the 1.0.0 debug build was installed and user-tested. Version 1.0.1 adds the V5 glass-style interface and still requires a fresh Android build and regression test before a signed production release. When the release is ready, the asset will be named `Muvibe.apk` on the [GitHub Releases page](https://github.com/muarif240721-ship-it/Metrolist/releases).
+**Release status:** the 1.0.0 debug build was installed and user-tested. Version 1.0.2 adds Haze 2 live blur to the top app bar and floating navigation while preserving the existing playback and navigation flows. It still requires a fresh Android build and device regression test before release. When the release is ready, the asset will be named `Muvibe.apk` on the [GitHub Releases page](https://github.com/muarif240721-ship-it/Metrolist/releases).
 
 ## Features inherited from the upstream codebase
 
@@ -26,7 +26,7 @@ Muvibe is an Android music player distribution based on the open-source [Metroli
 - Song downloads and offline playback.
 - Material 3 Expressive interface with Muvibe's purple visual identity and V5 glass-style surfaces.
 
-These capabilities are inherited from the upstream source. They must be verified on supported Android devices before the Muvibe 1.0.1 release is considered production-ready.
+These capabilities are inherited from the upstream source. They must be verified on supported Android devices before the Muvibe 1.0.2 release is considered production-ready.
 
 ## Build Android
 

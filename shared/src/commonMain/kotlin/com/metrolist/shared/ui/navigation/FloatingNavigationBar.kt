@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.components.focusOutline
+import com.metrolist.shared.ui.glass.muvibeGlassBlur
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
@@ -122,9 +123,9 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight).muvibeGlassBlur(),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.82f),
+            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.60f),
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = 10.dp,
             border =
@@ -167,9 +168,9 @@ private fun <T> FloatingNavigationBar(
             )
             Surface(
                 onClick = { onSelect(separateItem.key) },
-                modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
+                modifier = Modifier.size(FloatingBarHeight).muvibeGlassBlur().then(itemModifier(separateItem.key)),
                 shape = CircleShape,
-                color = container.copy(alpha = 0.86f),
+                color = container.copy(alpha = 0.66f),
                 contentColor = content,
                 shadowElevation = 10.dp,
                 border =
